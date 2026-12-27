@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091637"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,">
+<title>星嶼飛馳 · 彩虹之路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 70% 10%,#244d88 0,transparent 66%),linear-gradient(145deg,#101f46,#060d26);color:#fff;font:650 17px/1.6 system-ui,sans-serif}
+main{width:min(83%,490px);text-align:left}b{letter-spacing:.14em;color:#91f5ff;font:bold italic 16px system-ui}h1{font-size:clamp(42px,13vw,76px);font-weight:1000;line-height:1.1;margin:14px 0;transform:skew(-6deg)}em{color:#ffe675;font-style:normal}p{margin:.45rem 0 1.3rem;color:#cedefa}
+.track{height:8px;background:#09112e;border-radius:9px;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#54f9f5,#9495ff,#ff8cca,#ffde5d);border-radius:9px}
+#message{font-size:16px;min-height:3.1em;margin:14px 0}
+button{font:inherit;min-height:48px;border-radius:14px;background:#ffde67;border:0;padding:11px 22px;color:#152045;cursor:pointer}
+</style></head>
+<body><main><b>PRISM RALLY</b><h1>星嶼<em>飛馳</em></h1><p>彩虹之路　·　私人試玩</p><div class="track"><i></i></div>
+<div id="message" role="status">準備開啟…</div><button id="copy" hidden>複製試玩連結</button> <button id="retry" hidden>重新載入</button></main>
+<script>
+'use strict';
+(async()=>{
+const report=document.getElementById('message'),copy=document.getElementById('copy'),retry=document.getElementById('retry'),bar=document.querySelector('.track i')
+if(top!==self){report.textContent='請用 Safari 或 Chrome 直接開啟完整試玩連結。';return}
+const k=location.hash.slice(1)
+if(!/^[A-Za-z0-9_-]{43}$/.test(k)){report.textContent='請從邀請訊息開啟完整試玩連結，記得包括 # 後面嘅部分。';return}
+if(!window.crypto?.subtle||!window.DecompressionStream){report.textContent='請用最新版本嘅 Safari、Chrome 或 Edge 開啟 HTTPS 連結。';return}
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+copy.hidden=false
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='已複製'}catch{window.prompt('複製完整試玩連結',location.href)}}
+retry.onclick=()=>location.reload()
+const parts=[["8aa3da5e19c2bea9973f5b.bin",2097152],["1ddb3bdf58bc592a89ad42.bin",2097152],["92df1f0b02a28d1361e4c2.bin",2097152],["119a2262413fd9e9dcfe6b.bin",2097152],["809f7afad016dadd13ba60.bin",2097152],["fd57e73d86ab3de3017a42.bin",2097152],["cf0878a9428397f12edb86.bin",2097152],["b12e2bb727a55b42990b2f.bin",2097152],["418e2979791e8737a0d3fa.bin",2097152],["46338bb65a20ad5a114bf3.bin",2097152],["8d41611ad9c9400b73b315.bin",2097152],["49c1b12feb0f20994f1a08.bin",2097152],["aa722551eafb6015d6b8fb.bin",2097152],["878acfc6248a88ad18f7d7.bin",2097152],["c2c761b7f9d1b0434c78e5.bin",2097152],["a58814d99f38911804a848.bin",2097152],["51737da5d7d32813d3c58c.bin",2097152],["c727f1c0ae6fe6eb86c6c7.bin",2097152],["d8e0f89c4fc7bf301cb012.bin",527878]], total=parts.reduce((v,i)=>v+i[1],0)
+let count=0,next=0,bad=false
+let blocks=Array(parts.length)
+try{
+ report.textContent='正在下載賽道…'
+ async function download(){
+  while(!bad&&next<parts.length){
+   const i=next++,[file,size]=parts[i]
+   const res=await fetch(file,{referrerPolicy:'no-referrer',credentials:'omit'})
+   if(!res.ok)throw Error('file')
+   const bytes=await res.arrayBuffer()
+   if(bytes.byteLength!==size)throw Error('size')
+   blocks[i]=bytes;count+=size
+   const pct=Math.floor(count/total*100)
+   report.textContent='正在下載賽道　'+pct+'%';bar.style.width=pct+'%'
+  }
+ }
+ await Promise.all([download(),download(),download()])
+ report.textContent='正在開啟私人試玩…'
+ let data=new Uint8Array(await new Blob(blocks).arrayBuffer());blocks=null
+ let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));data=null
+ let stream=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));plain=null
+ let html=await new Response(stream).text();stream=null
+ if(!html.startsWith('<!DOCTYPE html>')||!html.includes('id="road-data"'))throw Error('data')
+ document.open();document.write(html);document.close();html=null
+}catch(e){
+ bad=true;retry.hidden=false
+ report.textContent=e.name==='OperationError'?'試玩連結不符，請重新開啟完整連結。':'未能完整載入。請檢查連線，然後再試。'
+}
+})()
+</script></body></html>
