@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091637"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,">
+<title>星嶼飛馳 · 彩虹之路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 70% 10%,#244d88 0,transparent 66%),linear-gradient(145deg,#101f46,#060d26);color:#fff;font:650 17px/1.6 system-ui,sans-serif}
+main{width:min(83%,490px);text-align:left}b{letter-spacing:.14em;color:#91f5ff;font:bold italic 16px system-ui}h1{font-size:clamp(42px,13vw,76px);font-weight:1000;line-height:1.1;margin:14px 0;transform:skew(-6deg)}em{color:#ffe675;font-style:normal}p{margin:.45rem 0 1.3rem;color:#cedefa}
+.track{height:8px;background:#09112e;border-radius:9px;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#54f9f5,#9495ff,#ff8cca,#ffde5d);border-radius:9px}
+#message{font-size:16px;min-height:3.1em;margin:14px 0}
+button{font:inherit;min-height:48px;border-radius:14px;background:#ffde67;border:0;padding:11px 22px;color:#152045;cursor:pointer}
+</style></head>
+<body><main><b>PRISM RALLY</b><h1>星嶼<em>飛馳</em></h1><p>彩虹之路　·　私人試玩</p><div class="track"><i></i></div>
+<div id="message" role="status">準備開啟…</div><button id="copy" hidden>複製試玩連結</button> <button id="retry" hidden>重新載入</button></main>
+<script>
+'use strict';
+(async()=>{
+const report=document.getElementById('message'),copy=document.getElementById('copy'),retry=document.getElementById('retry'),bar=document.querySelector('.track i')
+if(top!==self){report.textContent='請用 Safari 或 Chrome 直接開啟完整試玩連結。';return}
+const readAccess=()=>location.hash.slice(1).split('~')[0]
+const k=readAccess()
+const changed=()=>{if(readAccess()!==k&&/^[A-Za-z0-9_-]{43}$/.test(readAccess()))location.reload()}
+window.addEventListener('hashchange',changed)
+if(!/^[A-Za-z0-9_-]{43}$/.test(k)){report.textContent='請從邀請訊息開啟完整試玩連結，記得包括 # 後面嘅部分。';return}
+if(!window.crypto?.subtle||!window.DecompressionStream){report.textContent='請用最新版本嘅 Safari、Chrome 或 Edge 開啟 HTTPS 連結。';return}
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+copy.hidden=false
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('~')[0]);copy.textContent='已複製'}catch{window.prompt('複製完整試玩連結',location.href.split('~')[0])}}
+retry.onclick=()=>location.reload()
+const parts=[["166576171c408f03fdbb3a.bin",2097152],["ecc4afbb1b14d5641adeaf.bin",2097152],["79dfd0d3b2307bd29b7eba.bin",2097152],["55e7a6958d5cbb33902b19.bin",2097152],["97674deeeadf75388047d5.bin",2097152],["c08cb33e5b0cf56ccd8a55.bin",2097152],["202f58cecc3f4ae69ec9f6.bin",2097152],["ea61da5bda318b07caeeae.bin",2097152],["237c2a82d2db4cb6a23a36.bin",2097152],["657ed401ede3d0d0c4761c.bin",2097152],["099add19516c52c0993f16.bin",2097152],["c1ec9e661da96840d36d4e.bin",2097152],["67d6a5fe2c2c1e332be5c6.bin",2097152],["c16f10a596f0978ab15578.bin",2097152],["de0a282858fab22662b459.bin",2097152],["c2aa1468747b7e40b317de.bin",2097152],["785d9f1398e90666a8c358.bin",2097152],["7cc943c6b566c9ab55074b.bin",2097152],["051b471755f18e3963b2e2.bin",2097152],["ed75e558f31946f46370f5.bin",2097152],["1f49b94d1cc23d7a3b46ac.bin",2097152],["936fd99e9e7d54154b31b9.bin",2097152],["d180fb870bc4882ad60410.bin",2097152],["095b5cf7c10366e66ecb80.bin",2097152],["f806538696b137f1d25a24.bin",2097152],["b2eaeaccd2fed8743cbe38.bin",2097152],["706c709bc6b6af5660642b.bin",2097152],["da9f396f3d0ad9a15ff70f.bin",2097152],["8b30d4e432039fdfb0a679.bin",2097152],["cf5907b7d2889122678460.bin",2097152],["24cf405ff36c4fc4f4a830.bin",2097152],["f30011e316a6776b7a11d1.bin",2097152],["d13e226ec35bf0b1fded02.bin",2097152],["95f2fad8d2bb693f09d22d.bin",2097152],["7c3047d8a958de358ed109.bin",2097152],["6a2be8c28a73f3d832b95e.bin",2097152],["b404816d6b0baed90e92c7.bin",2097152],["ac6591bbdfac284228bbe2.bin",523968]], total=parts.reduce((v,i)=>v+i[1],0)
+let count=0,next=0,bad=false
+let data=null
+const offsets=[]
+let position=0
+for(const [,size] of parts){offsets.push(position);position+=size}
+try{
+ report.textContent='正在下載賽道…'
+ data=new Uint8Array(total)
+ async function chunk(path,size){
+  for(let turn=0;turn<3;turn++){
+   const ctl=new AbortController(),end=setTimeout(()=>ctl.abort(),30000)
+   try{
+    const res=await fetch(path,{referrerPolicy:'no-referrer',credentials:'omit',signal:ctl.signal,redirect:'error'})
+    if(!res.ok){
+     const error=Error('download')
+     if(res.status<500&&res.status!==408)error.stop=true
+     throw error
+    }
+    const bytes=new Uint8Array(await res.arrayBuffer())
+    if(bytes.byteLength!==size)throw Error('incomplete')
+    return bytes
+   }catch(e){
+    if(turn===2||bad||e.stop)throw e
+    await new Promise(ok=>setTimeout(ok,500*(turn+1)))
+   }finally{clearTimeout(end)}
+  }
+ }
+ async function download(){
+  while(!bad&&next<parts.length){
+   const i=next++,[file,size]=parts[i]
+   const bytes=await chunk(file,size)
+   if(bad)return
+   data.set(bytes,offsets[i]);count+=size
+   const pct=Math.floor(count/total*100)
+   report.textContent='正在下載賽道　'+pct+'%';bar.style.width=pct+'%'
+  }
+ }
+ await Promise.all([download(),download(),download()])
+ report.textContent='正在開啟私人試玩…'
+ if(count!==total)throw Error('incomplete')
+ let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));data=null
+ let stream=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));plain=null
+ let html=await new Response(stream).text();stream=null
+ if(!html.startsWith('<!DOCTYPE html>')||!html.includes('id="road-data"'))throw Error('data')
+ window.removeEventListener('hashchange',changed)
+ document.open();document.write(html);document.close();html=null
+}catch(e){
+ bad=true;data=null;retry.hidden=false
+ report.textContent=e.name==='OperationError'?'試玩連結不符，請重新開啟完整連結。':'未能完整載入。請檢查連線，然後再試。'
+}
+})()
+</script></body></html>
