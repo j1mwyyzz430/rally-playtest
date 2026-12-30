@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#54273b"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,">
+<title>星嶼飛馳 · 彩虹之路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 70% 10%,#b5523b 0,transparent 66%),linear-gradient(145deg,#642b41,#34192f);color:#fff;font:650 17px/1.6 system-ui,sans-serif}
+main{width:min(83%,490px);text-align:left}b{letter-spacing:.14em;color:#ffdb96;font:bold italic 16px system-ui}h1{font-size:clamp(42px,13vw,76px);font-weight:1000;line-height:1.1;margin:14px 0;transform:skew(-6deg)}em{color:#ffe675;font-style:normal}p{margin:.45rem 0 1.3rem;color:#ffe9d3}
+.track{height:8px;background:#381932;border-radius:9px;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff906c,#ffd777);border-radius:9px}
+#message{font-size:16px;min-height:3.1em;margin:14px 0}
+button{font:inherit;min-height:48px;border-radius:14px;background:#ffde67;border:0;padding:11px 22px;color:#42243a;cursor:pointer;touch-action:manipulation}
+</style></head>
+<body><main><b>PRISM RALLY</b><h1>星嶼<em>飛馳</em></h1><p>彩虹之路　·　66I　·　私人試玩</p><div class="track"><i></i></div>
+<div id="message" role="status">準備開啟…</div><button id="copy" hidden>複製試玩連結</button> <button id="retry" hidden>重新載入</button></main>
+<script>
+'use strict';
+(async()=>{
+const report=document.getElementById('message'),copy=document.getElementById('copy'),retry=document.getElementById('retry'),bar=document.querySelector('.track i')
+if(top!==self){report.textContent='請用 Safari 或 Chrome 直接開啟完整試玩連結。';return}
+const readAccess=()=>location.hash.slice(1).split('~')[0]
+const k=readAccess()
+const changed=()=>{if(readAccess()!==k&&/^[A-Za-z0-9_-]{43}$/.test(readAccess()))location.reload()}
+window.addEventListener('hashchange',changed)
+if(!/^[A-Za-z0-9_-]{43}$/.test(k)){report.textContent='請開啟完整試玩連結，包括 # 後面嘅部分。';return}
+if(!window.crypto?.subtle||!window.DecompressionStream){report.textContent='請用最新版本嘅 Safari、Chrome 或 Edge 開啟 HTTPS 連結。';return}
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+copy.hidden=false
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('~')[0]);copy.textContent='已複製'}catch{window.prompt('複製完整試玩連結',location.href.split('~')[0])}}
+retry.onclick=()=>location.reload()
+const parts=[["c9963c01c8d011ae237f69.bin",2097152],["857fd8e0c0b2d600601a9c.bin",2097152],["f257c3a44fa793c736ae1c.bin",2097152],["8f4aa1dfae362404a0d0e4.bin",2097152],["61485fc636758c2e8f33c2.bin",2097152],["b5ca8dabd03335f624462d.bin",2097152],["d695937a283458fa5533df.bin",2097152],["f30686f19b2769ceff79ed.bin",2097152],["a14cccd05dec5ca5e5053c.bin",2097152],["6a28a378c5e5bffc4a6390.bin",2097152],["7de0601a0016805cdf684b.bin",2097152],["212fea594ff1314fec9fb0.bin",2097152],["65a26a53d99fe7dda3a0e5.bin",2097152],["a9b4c2374ed1cc7c16a567.bin",2097152],["7d1729e3ff546f52ec4ccb.bin",2097152],["8448af193fec7cdd06eea3.bin",2097152],["23a7d00f6405f908555f29.bin",2097152],["6b1c8312ee470be08018f7.bin",2097152],["6ad4d5b3d9faf08c1aceab.bin",2097152],["b7c3249f4ee02db8e00d03.bin",2097152],["4f08123f76272b18236d1c.bin",2097152],["402bc93c5daa835cc13d90.bin",2097152],["d466a518c14bb2a88084a7.bin",2097152],["1a8fd23707112d641c1e01.bin",2097152],["4fe421e2cba3c4c3f3d495.bin",2097152],["cbcf69dc838241a604ffda.bin",2097152],["fdef7762d86ef3b8df1ad1.bin",2097152],["6200783dd96fa255b06d88.bin",2097152],["ee2dbad033a897abe12aef.bin",2097152],["f42d1de73dbfe97a14c79b.bin",2097152],["9928ef256f5a44615b4ab9.bin",2097152],["1c131daf90384df35bcd85.bin",2097152],["3239454d038d1440b7a50f.bin",2097152],["385f9e1570b1a60aefc7aa.bin",2097152],["0aae5b9a1c48fa7a0e2412.bin",2097152],["abf376ad7af21f28b94c98.bin",2097152],["187e38f74505aae45bb049.bin",2097152],["df51457567ea6abb1738bb.bin",2097152],["b313928cddb685fe76d56a.bin",2097152],["5710728474f3e7d6b4f6a6.bin",2097152],["2f7b6041ad3303dff05d46.bin",2097152],["2c8047696137cc895f3048.bin",2097152],["c9674196497bed69aec1e6.bin",2097152],["c0df73f315ed9bc28a6c0a.bin",2097152],["21fe613e4bfc39c3f8f244.bin",2097152],["b1d4f8c010bb87c5247af3.bin",2097152],["b827b9172538c939cc8296.bin",2097152],["a0e017e90d1410fa63e3fd.bin",2097152],["93d4daab44bbcc37e05a30.bin",2097152],["f8bbebb034cbb4c8e3e249.bin",2097152],["f6b9d60e0b8cd9f9733efb.bin",2097152],["446b478004b332c0f6063f.bin",2097152],["2874ee299d6f8bbb5abca9.bin",2097152],["ad64d7a57416dd7646e96a.bin",2097152],["c5da7c1c02400f45bdb3cd.bin",2097152],["0596b0cc793b26a0ce5c05.bin",2097152],["59b7548991eae88eff5f24.bin",2097152],["e7abc6f0dfed275f219a19.bin",2097152],["dfddf69031be737a60a617.bin",2097152],["e5d8bf29a8cb25936ece9f.bin",2097152],["3745ec7937278981ac8a09.bin",2097152],["8e517277c433a38a1806b3.bin",2097152],["a761be8795b9efddbbf795.bin",2097152],["05156644defb07318ca7c1.bin",2097152],["b9c2967aeb69ec71686030.bin",2097152],["5fc63508bae1f236585ccd.bin",2097152],["92f642c46055ad89182e36.bin",2097152],["975b6550e5d91a38f9faf5.bin",2097152],["2bbe8b93860a73802c729c.bin",2097152],["9ee2523abc9d87deea34e1.bin",2097152],["587ad7f7475864d216011b.bin",2097152],["d8a299c94bf947df5c1d9e.bin",2097152],["79b1a90db37ba5100be94d.bin",2097152],["054bb9ec01310e5747988a.bin",2097152],["b5d8a76d5d394cedf96f57.bin",2097152],["a0b8722fc0aa9f699fda6c.bin",2097152],["4e00a49692c6a7f964ef79.bin",2097152],["ce706321fac887855129c7.bin",2097152],["e6a3249456ff41e198b2ac.bin",2097152],["40163d7496a84ac0d74fff.bin",2097152],["cbcdc7f7c6545b3cb6d2de.bin",2097152],["e8865aed33f324d65abcf1.bin",2097152],["21f5e4e78a87440d0fb806.bin",2097152],["444aa4a561b39abfb48503.bin",1624218]], total=parts.reduce((v,i)=>v+i[1],0)
+let count=0,next=0,bad=false
+let data=null
+const offsets=[]
+let position=0
+for(const [,size] of parts){offsets.push(position);position+=size}
+try{
+ report.textContent='正在下載遊戲…　176 MB'
+ data=new Uint8Array(total)
+ async function chunk(path,size){
+  for(let turn=0;turn<4;turn++){
+   const ctl=new AbortController(),end=setTimeout(()=>ctl.abort(),65000)
+   try{
+    const res=await fetch('https://raw.githubusercontent.com/j1mwyyzz430/rally-playtest/gh-pages/r6/p66i/.github/parts/'+path,{referrerPolicy:'no-referrer',credentials:'omit',signal:ctl.signal,redirect:'error'})
+    if(!res.ok){
+     const error=Error('download')
+     if(res.status<500&&![404,408,429].includes(res.status))error.stop=true
+     throw error
+    }
+    const bytes=new Uint8Array(await res.arrayBuffer())
+    if(bytes.byteLength!==size)throw Error('incomplete')
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)).subarray(0,11),b=>b.toString(16).padStart(2,'0')).join('')
+    if(digest+'.bin'!==path)throw Error('incomplete')
+    return bytes
+   }catch(e){
+    if(turn===3||bad||e.stop)throw e
+    await new Promise(ok=>setTimeout(ok,1100*2**turn))
+   }finally{clearTimeout(end)}
+  }
+ }
+ async function download(){
+  while(!bad&&next<parts.length){
+   const i=next++,[file,size]=parts[i]
+   const bytes=await chunk(file,size)
+   if(bad)return
+   data.set(bytes,offsets[i]);count+=size
+   const pct=Math.floor(count/total*100)
+   report.textContent='正在下載遊戲　'+pct+'%　·　'+Math.round(count/1e6)+' / 176 MB';bar.style.width=pct+'%'
+  }
+ }
+ await Promise.all([download(),download(),download()])
+ report.textContent='正在開啟私人試玩…'
+ if(count!==total)throw Error('incomplete')
+ let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));data=null
+ const reader=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();plain=null
+ const decoder=new TextDecoder('utf-8',{fatal:true})
+ let pending='',seen=0,opened=false
+ for(;;){
+  const {value,done}=await reader.read()
+  if(done)break
+  seen+=value.byteLength
+  if(seen>267429296)throw Error('length')
+  pending+=decoder.decode(value,{stream:true})
+  if(pending.length<262144)continue
+  if(!opened){
+   if(!pending.startsWith('<!DOCTYPE html>'))throw Error('data')
+   window.removeEventListener('hashchange',changed)
+   document.open();opened=true
+  }
+  document.write(pending);pending=''
+ }
+ reader.releaseLock()
+ if(!opened||seen!==267429296)throw Error('length')
+ document.write(pending+decoder.decode());document.close()
+}catch(e){
+ bad=true;data=null
+ if(!report.isConnected){document.open();document.write('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><p>未能完整載入。請重新整理。</p>');document.close();return}
+ retry.hidden=false
+ report.textContent=e.name==='OperationError'?'試玩連結不符，請重新開啟完整連結。':'未能完整載入。請檢查連線，然後再試。'
+}
+})()
+</script></body></html>
