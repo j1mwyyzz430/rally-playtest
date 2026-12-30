@@ -1,102 +1,265 @@
 <!doctype html>
-<html lang="zh-Hant-HK"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#54273b"><meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,">
-<title>星嶼飛馳 · 彩虹之路</title>
-<style>
-*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 70% 10%,#b5523b 0,transparent 66%),linear-gradient(145deg,#642b41,#34192f);color:#fff;font:650 17px/1.6 system-ui,sans-serif}
-main{width:min(83%,490px);text-align:left}b{letter-spacing:.14em;color:#ffdb96;font:bold italic 16px system-ui}h1{font-size:clamp(42px,13vw,76px);font-weight:1000;line-height:1.1;margin:14px 0;transform:skew(-6deg)}em{color:#ffe675;font-style:normal}p{margin:.45rem 0 1.3rem;color:#ffe9d3}
-.track{height:8px;background:#381932;border-radius:9px;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff906c,#ffd777);border-radius:9px}
-#message{font-size:16px;min-height:3.1em;margin:14px 0}
-button{font:inherit;min-height:48px;border-radius:14px;background:#ffde67;border:0;padding:11px 22px;color:#42243a;cursor:pointer;touch-action:manipulation}
-</style></head>
-<body><main><b>PRISM RALLY</b><h1>星嶼<em>飛馳</em></h1><p>彩虹之路　·　66I　·　私人試玩</p><div class="track"><i></i></div>
-<div id="message" role="status">準備開啟…</div><button id="copy" hidden>複製試玩連結</button> <button id="retry" hidden>重新載入</button></main>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#54273b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,"><title>星嶼飛馳 · 66I</title>
+<style id="isles-start-css">#isles-start{isolation:isolate;position:fixed;z-index:2147483646;inset:0;display:grid;place-items:center;overflow:auto;box-sizing:border-box;background:radial-gradient(ellipse at 70% 10%,#b5523b 0,transparent 66%),linear-gradient(145deg,#642b41,#34192f);color:#fff;font:650 17px/1.6 system-ui,sans-serif;touch-action:manipulation;text-align:left}
+#isles-start *{box-sizing:border-box}
+#isles-start .start-inner{width:min(84%,490px);padding:16px 0}
+#isles-start b{letter-spacing:.14em;color:#ffdb96;font:bold italic 16px system-ui}
+#isles-start h1{font-size:clamp(42px,13vw,76px);font-weight:1000;line-height:1.1;margin:14px 0;transform:skew(-6deg)}
+#isles-start em{color:#ffe675;font-style:normal}
+#isles-start p{margin:.45rem 0 1.3rem;color:#ffe9d3}
+#isles-start .track{height:8px;background:#381932;border-radius:9px;overflow:hidden}
+#isles-start .track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff906c,#ffd777);border-radius:9px}
+#isles-start #message{font-size:16px;min-height:3.1em;margin:14px 0;overflow-wrap:anywhere}
+#isles-start button{font:inherit;min-height:48px;border-radius:14px;background:#ffde67;border:0;padding:11px 20px;color:#42243a;cursor:pointer;touch-action:manipulation}
+#isles-start [hidden]{display:none}
+#isles-start[data-phase="failure"] #copy{background:transparent;box-shadow:inset 0 0 0 1px #ffde67;color:#fff}
+@media(max-height:445px){#isles-start h1{margin:6px 0;font-size:42px}#isles-start #message{min-height:0;margin:8px 0}#isles-start p{margin-bottom:10px}}
+</style></head><body><section id="isles-start"><div class="start-inner"><b>PRISM RALLY</b><h1>星嶼<em>飛馳</em></h1><p>彩虹之路　·　66I　·　私人試玩　·　I2</p><div class="track"><i></i></div><div id="message" role="status">準備開啟…</div><button id="copy" type="button" hidden>複製試玩連結</button> <button id="retry" type="button" hidden>繼續載入</button></div></section>
 <script>
 'use strict';
 (async()=>{
-const report=document.getElementById('message'),copy=document.getElementById('copy'),retry=document.getElementById('retry'),bar=document.querySelector('.track i')
-if(top!==self){report.textContent='請用 Safari 或 Chrome 直接開啟完整試玩連結。';return}
-const readAccess=()=>location.hash.slice(1).split('~')[0]
-const k=readAccess()
-const changed=()=>{if(readAccess()!==k&&/^[A-Za-z0-9_-]{43}$/.test(readAccess()))location.reload()}
+const parts=[["06dbe2cc5f78af3c99d3ea",289390,395264,0],["2aa91e9a9286ed7bead77c",1899685,2662400,0],["ac9b7d5bb25796bf725849",1968965,2662400,0],["18341206880fb2deb62af5",1965106,2662400,0],["63d55dcbf9adf8c10630db",1963298,2662400,0],["e9329981865a04107f0f26",1963565,2662400,0],["c0bc7825eab7e698409992",1041367,1458120,0],["155902a94175e5fe27105c",1638642,2662400,1],["bf0222fefd59aa79f61114",1655917,2662400,1],["6e33ebb17fe6fb7f5e10b0",1612293,2662400,1],["58831bf78f52e5c7118ff8",1634367,2662400,1],["d53cf0a5086ca671cd820c",1676268,2662400,1],["677f33b92da59dd59c44eb",1617423,2662400,1],["6289fa371c289149441986",1670996,2662400,1],["d9eaeeca3376338eaf795b",1644798,2662400,1],["bb31c427f6caec0365d239",1708406,2662400,1],["263ad51eb4ee2770abea23",1799054,2662400,1],["320cda771d85ab5fe7536e",1753450,2662400,1],["1ee1edca6b13d34048a55c",1804602,2662400,1],["d3948160da6821da52fa5b",1606672,2662400,1],["219f4b8b16f797fbd40c30",1694228,2662400,1],["ae2fc896e65038a4bc3554",1650604,2662400,1],["5c5429f117b3c09c55d2c9",1660753,2662400,1],["f1e756834138d81ff09a56",1635919,2662400,1],["9f6d4a080af59254a354f1",1604705,2662400,1],["f0ff240f5b04a8acaf358a",1674543,2662400,1],["1823c704d1069515ceb460",1642927,2662400,1],["e62f8670923478e7d9b958",1697532,2662400,1],["abcf67713e28412aef98ce",1689791,2662400,1],["ed06ff8fc11fc8f74e442c",1843279,2662400,1],["057036a46b63a61a6095f3",1856792,2662400,1],["91a4fe8f24b1911e49a1e1",1696346,2662400,1],["83cd74198ed558ec252940",1725308,2662400,1],["10aa1b68bd03f14b9a9478",1783977,2662400,1],["2f98960f1c16641c75e760",1927310,2662400,1],["f3bc4ced9db4b0605fac64",1897737,2662400,1],["b90f2a68125b904acc2623",1968510,2662400,1],["9d633a31fccaf057216489",1994116,2662400,1],["09e032bcc31db4ebafc1f5",1991305,2662400,1],["2fc0347ead68b1c0fec80f",1991892,2662400,1],["60b2dab1e217cc37336c6d",1994122,2662400,1],["f405d6fccaa5cb3c507063",1992958,2662400,1],["243ecb20ab85ba704c18b5",1991543,2662400,1],["07f0951e2818f0ab768a3e",1994298,2662400,1],["4e604053a132857d0fe4f4",1994760,2662400,1],["7ed6f41a6563b4dbefea12",1752988,2662400,1],["82b563953eb65bfd6f18a7",1592016,2662400,1],["f755b8a954aadd58480b04",1325339,2662400,1],["6bb06b78930ec8a610c4b4",1308566,2662400,1],["eb185620d50601b5a366be",1296479,2662400,1],["bc218b85c1d6d9749300df",1806834,2662400,1],["b3d5b6629e96fbcda480be",1910299,2662400,1],["261f70d055d70cac6c1fb8",1916240,2662400,1],["ad4ac126dea657ca4c67d7",1887824,2662400,1],["6e77f028771c3d3d1a94dd",1880693,2662400,1],["2250ebf47e01c56775a31d",1839304,2662400,1],["0e3728535169e630102c4a",1654618,2662400,1],["7d256dc73d9df3c299869b",1829577,2662400,1],["268d477f8dc91273964bcb",1836062,2662400,1],["fe794cb467a7c7dff491a6",1837642,2662400,1],["551517dcf6ed2fdd841a0f",1826874,2662400,1],["4724c22e10d5037d816a62",1817405,2662400,1],["37ed24dca65cc963474ba4",1826145,2662400,1],["f36fd0df0799ab42efdea9",1931179,2662400,1],["6fb4fb840240e68d70b780",2003981,2662400,1],["9c0c1156ad1d908458f6e2",2003512,2662400,1],["a9535f86a7a79c65108998",2004654,2662400,1],["b014e0cd2945da98ea36e5",2004701,2662400,1],["d989652f413b4b3022e292",2003962,2662400,1],["486a1173080d44cba6c2d7",2003926,2662400,1],["8874b096655e9371dda450",2004382,2662400,1],["9f58ff211dfb075af83bbc",2003555,2662400,1],["4ec796f1fc71d5a2490eb4",2003371,2662400,1],["a3096db4bae68f0d5b25aa",2003712,2662400,1],["ee5ebd596ad61a0e40a4b2",2001643,2662400,1],["a47a03f6a0df8559873a67",2003719,2662400,1],["824b3e3d80091337d9a001",2004269,2662400,1],["b2f77839e085655863a79a",1053762,1399259,1],["7fd5c891c61c84e6dfa09f",1204454,2662400,2],["075c456532c266a2f9c85a",1196932,2662400,2],["4179082611048e9b4d89b9",1408690,2662400,2],["c7e551839a9ff0590b9fc3",1300160,2662400,2],["cb956c5418bd58a5ed448b",1452762,2662400,2],["5d4ba991d184cd57347e27",918480,2662400,2],["be423d4d89326f0f011670",1465423,2662400,2],["1f22bbc41b23118a21297f",1338341,2662400,2],["4e951b7188f80a015d9aa3",1410778,2662400,2],["f50edb07820e5cd6de3482",1427641,2662400,2],["7935bf5926925107d9119b",1394873,2662400,2],["e16e3f9991223a878b1af2",1424290,2662400,2],["fe7b0dae95af1b2c5691e8",1406903,2662400,2],["5887eaa017f6adf82b9714",1545483,2662400,2],["07d8b37d7bb936fa047a6e",1020377,2662400,2],["40f0257123f2e39d990360",1369120,2662400,2],["2f16e5a07fbc299ff110cd",1675248,2662400,2],["c6cbf6ae1472c74c663206",1703170,2662400,2],["23009c9ede8acee09b5422",1786874,2662400,2],["e0ad2ab2310309ef52a934",1998657,2662400,2],["24a36363f65eed29336b0c",2002203,2662400,2],["a2c527ca9680afc3ba93fd",1639890,2662400,2],["198a5f638efae29205b414",1946513,2662400,2],["1f74b3faea5a84c1e243bc",1592744,2662400,2],["d1d208c8a0b7039c66009e",346230,597883,2],["3e0bad5d35f87b2f74c4bf",671,1170,3]],build='8c92e7fdd7c0157291d6a249',origin='https://raw.githubusercontent.com/j1mwyyzz430/rally-playtest/gh-pages/r6/p66i/.github/parts/'
+const overlay=document.getElementById('isles-start'),report=overlay.querySelector('#message'),bar=overlay.querySelector('.track i'),retry=overlay.querySelector('#retry'),copy=overlay.querySelector('#copy')
+const access=()=>location.hash.slice(1).split('~')[0],id=access(),valid=s=>/^[A-Za-z0-9_-]{43}$/.test(s)
+const changed=()=>{if(access()!==id&&valid(access()))location.reload()}
+if(top!==self){report.textContent='請用 Safari 或 Chrome 開啟完整試玩連結。';return}
 window.addEventListener('hashchange',changed)
-if(!/^[A-Za-z0-9_-]{43}$/.test(k)){report.textContent='請開啟完整試玩連結，包括 # 後面嘅部分。';return}
-if(!window.crypto?.subtle||!window.DecompressionStream){report.textContent='請用最新版本嘅 Safari、Chrome 或 Edge 開啟 HTTPS 連結。';return}
-const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
-copy.hidden=false
-copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('~')[0]);copy.textContent='已複製'}catch{window.prompt('複製完整試玩連結',location.href.split('~')[0])}}
+if(!valid(id)){report.textContent='請開啟完整試玩連結，包括 # 後面嘅部分。';return}
 retry.onclick=()=>location.reload()
-const parts=[["c9963c01c8d011ae237f69.bin",2097152],["857fd8e0c0b2d600601a9c.bin",2097152],["f257c3a44fa793c736ae1c.bin",2097152],["8f4aa1dfae362404a0d0e4.bin",2097152],["61485fc636758c2e8f33c2.bin",2097152],["b5ca8dabd03335f624462d.bin",2097152],["d695937a283458fa5533df.bin",2097152],["f30686f19b2769ceff79ed.bin",2097152],["a14cccd05dec5ca5e5053c.bin",2097152],["6a28a378c5e5bffc4a6390.bin",2097152],["7de0601a0016805cdf684b.bin",2097152],["212fea594ff1314fec9fb0.bin",2097152],["65a26a53d99fe7dda3a0e5.bin",2097152],["a9b4c2374ed1cc7c16a567.bin",2097152],["7d1729e3ff546f52ec4ccb.bin",2097152],["8448af193fec7cdd06eea3.bin",2097152],["23a7d00f6405f908555f29.bin",2097152],["6b1c8312ee470be08018f7.bin",2097152],["6ad4d5b3d9faf08c1aceab.bin",2097152],["b7c3249f4ee02db8e00d03.bin",2097152],["4f08123f76272b18236d1c.bin",2097152],["402bc93c5daa835cc13d90.bin",2097152],["d466a518c14bb2a88084a7.bin",2097152],["1a8fd23707112d641c1e01.bin",2097152],["4fe421e2cba3c4c3f3d495.bin",2097152],["cbcf69dc838241a604ffda.bin",2097152],["fdef7762d86ef3b8df1ad1.bin",2097152],["6200783dd96fa255b06d88.bin",2097152],["ee2dbad033a897abe12aef.bin",2097152],["f42d1de73dbfe97a14c79b.bin",2097152],["9928ef256f5a44615b4ab9.bin",2097152],["1c131daf90384df35bcd85.bin",2097152],["3239454d038d1440b7a50f.bin",2097152],["385f9e1570b1a60aefc7aa.bin",2097152],["0aae5b9a1c48fa7a0e2412.bin",2097152],["abf376ad7af21f28b94c98.bin",2097152],["187e38f74505aae45bb049.bin",2097152],["df51457567ea6abb1738bb.bin",2097152],["b313928cddb685fe76d56a.bin",2097152],["5710728474f3e7d6b4f6a6.bin",2097152],["2f7b6041ad3303dff05d46.bin",2097152],["2c8047696137cc895f3048.bin",2097152],["c9674196497bed69aec1e6.bin",2097152],["c0df73f315ed9bc28a6c0a.bin",2097152],["21fe613e4bfc39c3f8f244.bin",2097152],["b1d4f8c010bb87c5247af3.bin",2097152],["b827b9172538c939cc8296.bin",2097152],["a0e017e90d1410fa63e3fd.bin",2097152],["93d4daab44bbcc37e05a30.bin",2097152],["f8bbebb034cbb4c8e3e249.bin",2097152],["f6b9d60e0b8cd9f9733efb.bin",2097152],["446b478004b332c0f6063f.bin",2097152],["2874ee299d6f8bbb5abca9.bin",2097152],["ad64d7a57416dd7646e96a.bin",2097152],["c5da7c1c02400f45bdb3cd.bin",2097152],["0596b0cc793b26a0ce5c05.bin",2097152],["59b7548991eae88eff5f24.bin",2097152],["e7abc6f0dfed275f219a19.bin",2097152],["dfddf69031be737a60a617.bin",2097152],["e5d8bf29a8cb25936ece9f.bin",2097152],["3745ec7937278981ac8a09.bin",2097152],["8e517277c433a38a1806b3.bin",2097152],["a761be8795b9efddbbf795.bin",2097152],["05156644defb07318ca7c1.bin",2097152],["b9c2967aeb69ec71686030.bin",2097152],["5fc63508bae1f236585ccd.bin",2097152],["92f642c46055ad89182e36.bin",2097152],["975b6550e5d91a38f9faf5.bin",2097152],["2bbe8b93860a73802c729c.bin",2097152],["9ee2523abc9d87deea34e1.bin",2097152],["587ad7f7475864d216011b.bin",2097152],["d8a299c94bf947df5c1d9e.bin",2097152],["79b1a90db37ba5100be94d.bin",2097152],["054bb9ec01310e5747988a.bin",2097152],["b5d8a76d5d394cedf96f57.bin",2097152],["a0b8722fc0aa9f699fda6c.bin",2097152],["4e00a49692c6a7f964ef79.bin",2097152],["ce706321fac887855129c7.bin",2097152],["e6a3249456ff41e198b2ac.bin",2097152],["40163d7496a84ac0d74fff.bin",2097152],["cbcdc7f7c6545b3cb6d2de.bin",2097152],["e8865aed33f324d65abcf1.bin",2097152],["21f5e4e78a87440d0fb806.bin",2097152],["444aa4a561b39abfb48503.bin",1624218]], total=parts.reduce((v,i)=>v+i[1],0)
-let count=0,next=0,bad=false
-let data=null
-const offsets=[]
-let position=0
-for(const [,size] of parts){offsets.push(position);position+=size}
-try{
- report.textContent='正在下載遊戲…　176 MB'
- data=new Uint8Array(total)
- async function chunk(path,size){
-  for(let turn=0;turn<4;turn++){
-   const ctl=new AbortController(),end=setTimeout(()=>ctl.abort(),65000)
-   try{
-    const res=await fetch('https://raw.githubusercontent.com/j1mwyyzz430/rally-playtest/gh-pages/r6/p66i/.github/parts/'+path,{referrerPolicy:'no-referrer',credentials:'omit',signal:ctl.signal,redirect:'error'})
-    if(!res.ok){
-     const error=Error('download')
-     if(res.status<500&&![404,408,429].includes(res.status))error.stop=true
-     throw error
-    }
-    const bytes=new Uint8Array(await res.arrayBuffer())
-    if(bytes.byteLength!==size)throw Error('incomplete')
-    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)).subarray(0,11),b=>b.toString(16).padStart(2,'0')).join('')
-    if(digest+'.bin'!==path)throw Error('incomplete')
-    return bytes
-   }catch(e){
-    if(turn===3||bad||e.stop)throw e
-    await new Promise(ok=>setTimeout(ok,1100*2**turn))
-   }finally{clearTimeout(end)}
-  }
- }
- async function download(){
-  while(!bad&&next<parts.length){
-   const i=next++,[file,size]=parts[i]
-   const bytes=await chunk(file,size)
-   if(bad)return
-   data.set(bytes,offsets[i]);count+=size
-   const pct=Math.floor(count/total*100)
-   report.textContent='正在下載遊戲　'+pct+'%　·　'+Math.round(count/1e6)+' / 176 MB';bar.style.width=pct+'%'
-  }
- }
- await Promise.all([download(),download(),download()])
- report.textContent='正在開啟私人試玩…'
- if(count!==total)throw Error('incomplete')
- let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));data=null
- const reader=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();plain=null
- const decoder=new TextDecoder('utf-8',{fatal:true})
- let pending='',seen=0,opened=false
- for(;;){
-  const {value,done}=await reader.read()
-  if(done)break
-  seen+=value.byteLength
-  if(seen>267429296)throw Error('length')
-  pending+=decoder.decode(value,{stream:true})
-  if(pending.length<262144)continue
-  if(!opened){
-   if(!pending.startsWith('<!DOCTYPE html>'))throw Error('data')
-   window.removeEventListener('hashchange',changed)
-   document.open();opened=true
-  }
-  document.write(pending);pending=''
- }
- reader.releaseLock()
- if(!opened||seen!==267429296)throw Error('length')
- document.write(pending+decoder.decode());document.close()
-}catch(e){
- bad=true;data=null
- if(!report.isConnected){document.open();document.write('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><p>未能完整載入。請重新整理。</p>');document.close();return}
- retry.hidden=false
- report.textContent=e.name==='OperationError'?'試玩連結不符，請重新開啟完整連結。':'未能完整載入。請檢查連線，然後再試。'
+copy.onclick=async()=>{
+ const link=location.href.split('~')[0]
+ try{await navigator.clipboard.writeText(link);copy.textContent='已複製'}catch{prompt('複製試玩連結',link)}
 }
+copy.hidden=false
+let cache=null,cached=0,received=0,closed=false,stage='S',at=0
+const sum=parts.reduce((s,p)=>s+p[1],0)
+function mark(p,msg){
+ bar.style.width=p+'%'
+ report.textContent=msg
+ overlay.dataset.phase=stage
+}
+const fail=(step,number,kind)=>Object.assign(new Error('open'),{step,number,kind})
+const delay=t=>new Promise(ok=>setTimeout(ok,t))
+const baseMessage={
+ S:'瀏覽器未能啟動，請用新版 Safari 或 Chrome。',
+ D:'未能下載這一份遊戲資料。請檢查網絡再試。',
+ H:'收到的檔案不完整，請再試。',
+ K:'未能解鎖。請從原訊息開啟完整試玩連結。',
+ Z:'未能展開這份遊戲資料。請關閉其他遊戲分頁，再試一次。',
+ P:'未能讀取遊戲資料，請再試。',
+ M:'未能開啟遊戲畫面。請關閉其他遊戲分頁，再試一次。',
+ R:'賽道未能開啟，請關閉其他遊戲分頁，再試一次。'
+}
+function failed(e,resume){
+ closed=!resume
+ const step=e.step||stage,where=(e.number??at)+1,kind=e.kind||e.name
+ const reason=typeof kind==='number'?String(kind):['TypeError','RangeError','NotSupportedError','OperationError','AbortError','QuotaExceededError','Timeout','DataError','WebGL','Script','Frame','Length'].includes(kind)?kind:''
+ const code='I2-'+step+where+(reason?'-'+reason:'')
+ overlay.dataset.phase='failure';overlay.dataset.error=code
+ report.textContent=(baseMessage[step]||baseMessage.M)+'　'+code
+ retry.textContent=resume?'繼續載入':'再試一次'
+ retry.onclick=resume?()=>{
+  retry.hidden=true;retry.onclick=null
+  delete overlay.dataset.error
+  mark(Math.floor(received*97/sum),'繼續載入　'+where+' / '+parts.length)
+  resume()
+ }:()=>location.reload()
+ retry.hidden=false
+}
+function optional(task,ms=1600){
+ let t
+ return Promise.race([Promise.resolve(task),new Promise((_,no)=>{t=setTimeout(()=>no(Error('cache')),ms)})]).finally(()=>clearTimeout(t))
+}
+const fingerprint=async bytes=>{
+ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+ return Array.from(h.subarray(0,11),v=>v.toString(16).padStart(2,'0')).join('')
+}
+async function piece(i){
+ const [file,n]=parts[i],url=origin+file+'.bin'
+ const check=async bytes=>bytes.byteLength===n&&await fingerprint(bytes)===file
+ if(cache){
+  try{
+   const saved=await optional(cache.match(url))
+   if(saved){
+    const bytes=new Uint8Array(await optional(saved.arrayBuffer()))
+    if(await check(bytes)){cached++;return bytes}
+    await optional(cache.delete(url))
+   }
+  }catch{cache=null}
+ }
+ for(let attempt=0;attempt<4;attempt++){
+  if(closed)throw fail('D',i,'AbortError')
+  const ac=new AbortController(),cancel=setTimeout(()=>ac.abort(),55000)
+  try{
+   const res=await fetch(url,{referrerPolicy:'no-referrer',credentials:'omit',signal:ac.signal,redirect:'error',cache:attempt?'reload':'default'})
+   if(!res.ok)throw fail('D',i,res.status)
+   const buf=new Uint8Array(await res.arrayBuffer())
+   if(!await check(buf))throw fail('H',i,'Length')
+   if(cache){
+    try{await optional(cache.put(url,new Response(buf,{headers:{'Content-Type':'application/octet-stream'}})),3200)}catch{cache=null}
+   }
+   return buf
+  }catch(e){
+   if(attempt===3||closed)throw e.step?e:fail('D',i,e.name)
+   if(i===at)report.textContent='正在重試　'+(i+1)+' / '+parts.length
+   await delay(650*(2**attempt))
+  }finally{clearTimeout(cancel)}
+ }
+}
+async function expand(buf,size){
+ const input=new Uint8Array(buf)
+ let consumed=0
+ const source=new ReadableStream({pull(c){
+  if(consumed===input.length){c.close();return}
+  const stop=Math.min(consumed+32768,input.length)
+  c.enqueue(input.subarray(consumed,stop));consumed=stop
+ }})
+ const reader=source.pipeThrough(new DecompressionStream('gzip')).getReader()
+ const result=new Uint8Array(size)
+ let offset=0
+ try{
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   if(offset+value.byteLength>size)throw fail('Z',at,'Length')
+   result.set(value,offset);offset+=value.byteLength
+  }
+ }finally{reader.releaseLock()}
+ if(offset!==size)throw fail('Z',at,'Length')
+ return result
+}
+// Collect inert assets only. No executable code is attached until the entire release is authenticated.
+function assembly(){
+ const style=document.createElement('style'),code=document.createElement('script'),share=document.createElement('script')
+ const markup=document.createElement('template'),data=document.createDocumentFragment(),names=new Set()
+ const utf=new TextDecoder('utf-8',{fatal:true})
+ let css=false,game=false,script=false,rest='',scriptBytes=0
+ function consume(bytes,g,last){
+  let text=utf.decode(bytes,{stream:!last})
+  if(g===0){
+   if(!css){
+    const begin=text.indexOf('<style>')
+    if(begin<0||!text.startsWith('<!DOCTYPE html>'))throw fail('P',at,'Frame')
+    css=true;text=text.slice(begin+7)
+   }
+   if(last){
+    const finish=text.indexOf('</style>'),main=text.indexOf('<main id="game">')
+    if(finish<0||main<finish||!text.includes('id="phase"'))throw fail('P',at,'Frame')
+    markup.innerHTML=text.slice(main);text=text.slice(0,finish)
+    if(!markup.content.querySelector('#game')||markup.content.querySelector('script'))throw fail('P',at,'Frame')
+    game=true
+   }
+   style.appendChild(document.createTextNode(text))
+  }else if(g===1){
+   const full=rest+text
+   let start=0
+   for(;;){
+    const close=full.indexOf('<\/script>',start)
+    if(close<0)break
+    const open=full.indexOf('<script ',start),tag=full.indexOf('>',open)
+    if(open<0||open>close||tag>=close)throw fail('P',at,'Frame')
+    const leading=full.slice(start,open).trim()
+    if(leading){
+     if(!leading.startsWith('<!--')||!leading.endsWith('-->'))throw fail('P',at,'Frame')
+     data.appendChild(document.createComment(leading.slice(4,-3)))
+    }
+    const head=full.slice(open,tag)
+    const name=/ id="([a-z0-9-]+)"/.exec(head)?.[1],type=/ type="(application\/(?:octet-stream|json))"/.exec(head)?.[1]
+    if(!name||!type||names.has(name)||!(/^(?:pr-(?:thread-\d+|outfit-\d+|bank|a\d+|motors|m\d+)|road-data)$/.test(name)))throw fail('P',at,'Frame')
+    names.add(name)
+    const n=document.createElement('script')
+    n.id=name;n.type=type
+    if(name==='road-data')n.dataset.size=/ data-size="(\d+)"/.exec(head)[1]
+    n.textContent=full.slice(tag+1,close)
+    data.appendChild(n)
+    start=close+9
+   }
+   rest=full.slice(start)
+   if(rest.length>16000000||(last&&rest.trim()))throw fail('P',at,'Length')
+  }else if(g===2){
+   if(!script){
+    if(!text.startsWith('<script>'))throw fail('P',at,'Script')
+    text=text.slice(8);script=true;scriptBytes-=8
+   }
+   scriptBytes+=bytes.byteLength
+   code.appendChild(document.createTextNode(text))
+  }else if(g===3){
+   const begin='<\/script><script>',end='<\/script></body></html>'
+   if(!last||!text.startsWith(begin)||!text.endsWith(end))throw fail('P',at,'Frame')
+   share.textContent=text.slice(begin.length,-end.length)
+  }
+ }
+ return {consume,async start(){
+  if(!game||names.size!==3682||scriptBytes!==64495475||!names.has('road-data')||!share.textContent)throw fail('P',at,'Length')
+  stage='M';mark(98,'正在開啟遊戲…')
+  document.head.appendChild(style)
+  document.body.appendChild(markup.content)
+  document.body.appendChild(data)
+  document.title='星嶼飛馳 · 彩虹之路｜Prism Rally'
+  await delay(30)
+  let problem=false
+  const onerror=()=>{problem=true}
+  addEventListener('error',onerror)
+  try{
+   document.body.appendChild(code);code.remove()
+   document.body.appendChild(share);share.remove()
+   stage='R';mark(99,'正在準備賽道…')
+   const t=performance.now()
+   while(!document.getElementById('game')?.matches('[data-ready="1"]')){
+    if(problem)throw fail('M',at,'Script')
+    if(document.querySelector('.boot-wrap.cannot-open')||document.getElementById('phase')?.textContent?.includes('失敗'))throw fail('R',at,'WebGL')
+    if(performance.now()-t>100000)throw fail('R',at,'Timeout')
+    await delay(75)
+   }
+  }finally{removeEventListener('error',onerror)}
+  window.removeEventListener('hashchange',changed)
+  overlay.remove()
+  document.getElementById('isles-start-css')?.remove()
+ }}
+}
+try{
+ if(!window.crypto?.subtle||!window.DecompressionStream||!window.ReadableStream)throw fail('S',0,'NotSupportedError')
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(id.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ if('caches' in window){try{cache=await optional(caches.open('prism-r6-p66i-packets-v2'))}catch{}}
+ const stageData=assembly(),queue=new Map()
+ const request=i=>piece(i).then(value=>({value}),error=>({error}))
+ function prefetch(i){
+  if(i<parts.length&&!queue.has(i))queue.set(i,request(i))
+ }
+ let retryThrough=-1
+ prefetch(0)
+ for(let i=0;i<parts.length;i++){
+  stage='D';at=i
+  const [file,len,size,g]=parts[i]
+  const pct=Math.floor(received*97/sum)
+  mark(pct,'載入中　'+(i+1)+' / '+parts.length+'　·　'+pct+'%')
+  if(i>0){prefetch(i);prefetch(i+1);prefetch(i+2)}
+  let job=await queue.get(i)
+  queue.delete(i)
+  if(job.error&&i<=retryThrough)job=await request(i)
+  while(job.error){
+   if(!['D','H'].includes(job.error.step))throw job.error
+   // Keep already validated work and the next two responses in this tab.
+   // Browser cache eviction must not force a restart of the whole download.
+   await new Promise(resume=>failed(job.error,resume))
+   retryThrough=i+2
+   job=await request(i)
+  }
+  stage='K'
+  const bytes=job.value
+  const additionalData=new TextEncoder().encode('PR6I.2/'+build+'/'+i+'/'+g)
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',additionalData,iv:bytes.subarray(0,12)},key,bytes.subarray(12))
+  if(!i){prefetch(1);prefetch(2);prefetch(3)}
+  stage='Z'
+  const decoded=await expand(plain,size)
+  stage='P'
+  stageData.consume(decoded,g,parts[i+1]?.[3]!==g)
+  received+=len
+  if(i%5===4)await delay(0)
+ }
+ if(received!==sum)throw fail('P',at,'Length')
+ await stageData.start()
+}catch(e){failed(e)}
 })()
+
 </script></body></html>
