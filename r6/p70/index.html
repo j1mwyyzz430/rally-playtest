@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KjZRKkrCQSqUxNZR1SNYaIQoMCsozJyb10ySiwzEvvQ=' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data: blob:; connect-src 'self' blob: data: wss://prism-rally-66d.j1mwyyzz.workers.dev; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#552137"><link rel="icon" href="data:,"><title>私人試玩 · 70</title><style id="first-style">html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#29192c}#entry70{position:fixed;inset:0;display:grid;place-items:center;color:#fff4cf;background:radial-gradient(at 68% 0%,#ad4a36,#502039 57%,#24162c);z-index:11000;font:700 18px system-ui}#entry70 section{width:min(78vw,410px)}#entry70 h1{font:1000 italic clamp(36px,6.8vw,56px)/1 system-ui;color:white;margin:15px 0 25px}#entry70 h1 span{color:#ffd45b}#entry70 small{letter-spacing:.18em;font:900 italic 14px system-ui}#entry70 button{background:#ffd260;color:#501f32;border:0;border-radius:24px;font:inherit;padding:10px 26px}#entry70 p{font-size:16px;min-height:24px}#entry70 i{display:block;width:38%;height:5px;border-radius:4px;background:#ffce66}</style></head><body><div id="entry70" role="status"><section><small>STAR ISLES　‧　70</small><h1>PRISM <span>RALLY</span></h1><i></i><p>正在開啟…</p><button type="button" hidden>再試</button></section></div>
+<script>
+(async()=>{
+'use strict'
+const initial=["513fdf8ffea28249999e5d9106e09742e180d844a2ad10ab6afb66b2b55442cb",83587,333301],privateMode=true
+const box=document.getElementById('entry70'),message=box.querySelector('p'),again=box.querySelector('button')
+const halt=(msg,retry=false)=>{message.textContent=msg;again.hidden=!retry;again.onclick=()=>location.reload()}
+if(location.protocol==='file:'){halt('請先開啟資料夾內嘅「開始試玩」，再用瀏覽器打開。');return}
+if(!globalThis.DecompressionStream){halt('請用已更新嘅 Safari 或 Chrome。');return}
+const stats={received:0,cached:0,requests:0,hits:0,failed:0,retries:0,corrupt:0,cacheErrors:0,bytesByStep:{},stage:'首頁',active:0,peak:0}
+const rawKey=location.hash.slice(1).split('~')[0]
+const name='pr70-'+(privateMode?'sealed':'local')+'-1'
+if(privateMode&&!/^[A-Za-z0-9_-]{43}$/.test(rawKey)){halt('請用包含解鎖資料嘅完整私人連結。');return}
+try{
+ const key=privateMode?await crypto.subtle.importKey('raw',Uint8Array.from(atob(rawKey.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']):null
+ const getCache=async()=>{try{return globalThis.caches?await caches.open(name):null}catch{stats.cacheErrors++;return null}}
+ const cache=await getCache()
+ const address=id=>{
+  if(!/^[a-f0-9]{64}$/.test(id))throw Error('resource-id')
+  return new URL(id+'.bin',location.href.split('#')[0]).href
+ }
+ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')
+ async function check([id,size],bytes){
+  if(bytes.byteLength!==size||globalThis.crypto?.subtle&&(await digest(bytes))!==id)throw Error('integrity')
+ }
+ async function plain([id,size,expand],bytes){
+  const raw=key?await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12)):bytes
+  if(!expand)return new Uint8Array(raw)
+  const writer=new Uint8Array(expand)
+  let offset=0
+  const reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+  try{for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   writer.set(value,offset);offset+=value.byteLength
+  }}finally{reader.releaseLock()}
+  if(offset!==expand)throw Error('size')
+  return writer
+ }
+ async function retrieve(ref,signal,priority='auto',storeOnly=false){
+  const [id,size]=ref,url=address(id)
+  let body
+  if(cache)try{
+   const hit=await cache.match(url)
+   if(hit){
+    body=new Uint8Array(await hit.arrayBuffer())
+    await check(ref,body)
+    stats.hits++;stats.cached+=size
+   }
+  }catch{
+   body=null;stats.corrupt++
+   try{await cache.delete(url)}catch{stats.cacheErrors++}
+  }
+  if(signal?.aborted)throw new DOMException('Cancelled','AbortError')
+  if(!body){
+   for(let round=0;round<3;round++){
+    const target=new AbortController(),cancel=()=>target.abort()
+    signal?.addEventListener('abort',cancel,{once:true})
+    let timer=setTimeout(cancel,25000)
+    try{
+     if(signal?.aborted)throw new DOMException('Cancelled','AbortError')
+     const stage=stats.stage
+     stats.requests++
+     const reply=await fetch(url,{cache:round?'reload':cache?'no-store':'default',credentials:'omit',referrerPolicy:'no-referrer',signal:target.signal,priority})
+     if(!reply.ok)throw Error('http-'+reply.status)
+     if(reply.body){
+      const reader=reply.body.getReader()
+      body=new Uint8Array(size)
+      let written=0
+      try{
+       for(;;){
+        const {done,value}=await reader.read()
+        if(done)break
+        clearTimeout(timer);timer=setTimeout(cancel,20000)
+        stats.received+=value.byteLength;stats.bytesByStep[stage]=(stats.bytesByStep[stage]||0)+value.byteLength
+        body.set(value,written);written+=value.byteLength
+       }
+      }finally{reader.releaseLock()}
+      if(written!==size)throw Error('size')
+     }else{
+      body=new Uint8Array(await reply.arrayBuffer());stats.received+=body.byteLength
+     }
+     await check(ref,body)
+     if(cache){
+      const save=cache.put(url,new Response(body,{headers:{'Content-Type':'application/octet-stream'}})).catch(()=>{stats.cacheErrors++})
+      if(storeOnly)await save
+     }
+     break
+    }catch(e){
+     if(signal?.aborted)throw new DOMException('Cancelled','AbortError')
+     if(round===2){stats.failed++;throw e}
+     stats.retries++
+     await new Promise(r=>setTimeout(r,200*(1<<round)+Math.random()*120))
+    }finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel)}
+   }
+  }
+  return storeOnly?null:plain(ref,body)
+ }
+ const decode=bytes=>new TextDecoder().decode(bytes)
+ const root=JSON.parse(decode(await retrieve(initial,null,'high')))
+ if(root.version!==70)throw Error('version')
+ const opening=retrieve(root.code,null,'high'),first=new Map()
+ for(const k of root.warm[location.hash.includes('~')?2:Number(innerWidth>innerHeight)]){
+  const ref=root.units[k],task=retrieve(ref,null,'high')
+  first.set(ref[0],task)
+  task.catch(()=>{})
+ }
+ function obtain(ref,signal,priority,storeOnly){
+  const task=first.get(ref[0])
+  if(!task||storeOnly)return retrieve(ref,signal,priority,storeOnly)
+  first.delete(ref[0])
+  return task
+ }
+ globalThis.__START70={root,revision:initial[0].slice(0,12),retrieve:obtain,started:()=>first.clear(),stats,cache:!!cache,privateMode,address,halt}
+ const src=await opening
+ const link=URL.createObjectURL(new Blob([src],{type:'text/javascript'}))
+ try{await import(link)}finally{URL.revokeObjectURL(link)}
+}catch(e){
+ halt(e.name==='OperationError'?'解鎖資料不符，請用今次收到嘅完整連結。':'未能開啟。請檢查連線，再試一次。',true)
+}
+})()
+</script></body></html>
